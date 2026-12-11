@@ -1,16 +1,16 @@
-# PHISHING DETECTOR — Android starter project
+# HOKBENTOTO PHISHING DETECTOR — Android V2
 
-This repository builds an installable Android APK using GitHub Actions (no Android Studio required on the user's laptop).
+## Build APK with GitHub Actions
+1. Upload the **contents** of this folder to the root of the GitHub repository (overwrite the old files).
+2. Open **Actions** → **Build Android APK** → **Run workflow**.
+3. When the workflow succeeds, download the `PHISHING_DETECTOR_APK_V2` artifact.
+4. Extract the artifact ZIP and install `app-debug.apk`.
 
-## Build APK on GitHub
-1. Create a new GitHub repository named `PHISHING-DETECTOR-ANDROID`.
-2. Upload the contents of this folder to the repository root (not the containing folder itself).
-3. Open **Actions**. If prompted, enable workflows.
-4. Select **Build Android APK** and click **Run workflow** (or push to `main`).
-5. Open the completed workflow run, scroll to **Artifacts**, and download `PHISHING_DETECTOR_APK`.
-6. Extract the ZIP artifact and install `app-debug.apk` on Android. Android may ask permission to install unknown apps for the browser/file manager used.
+## V2 changes
+- Fixed a startup crash: the previous code cast a panel container to `TextView`, causing `ClassCastException` on launch.
+- Added HOKBENTOTO gold/black launcher icon and app label.
+- Updated app version to 2.0 and target SDK 34.
+- No unnecessary runtime permissions are requested. Internet permission will be added when a real backend is configured.
 
-## Important current limitation
-This is an installable native UI starter. The START button currently displays a setup notice; it does **not** query Google or scan websites yet. A real scanner requires a server-side service, an authorized search API, a verified official-domain allowlist, safe redirect inspection, and screenshot storage. Do not treat this prototype as a phishing verdict tool.
-
-The app is designed to support defensive brand-abuse monitoring. It must not submit login forms, collect credentials, or bypass access controls on inspected sites.
+## Important
+This is still a native UI prototype. The START button does not perform a real Google search or phishing scan. A live scanner needs a configured server, an authorized search API, and a verified official-domain allowlist. It does not submit credentials or forms.
